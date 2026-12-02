@@ -1,0 +1,47 @@
+[package]
+name = "asymmetric_keyblock"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+#default = [ "hacks" ]
+hacks = ["dep:hex-literal"]
+
+[dependencies]
+aead = "0.6.1"
+aes = "0.9.4"
+aes-kw = "0.3.1"
+cbc = "0.2.1"
+cipher = "0.5.2"
+cms = { version = "0.3.0-rc.2", features=["builder"] }
+der = { version = "0.8.3", features=["derive"] }
+des = "0.9.0"
+hex-literal = { version = "1.1.0", optional = true }
+keyblock = { path = "../keyblock", features=["hacks"]}
+kdfs = { path = "../kdf_kem_ies/kdfs" }
+kems = { path = "../kdf_kem_ies/kems" }
+hpke = { path = "../kdf_kem_ies/hpke" }
+composite_signatures = { path = "../composite_signatures", features=["rustcrypto-p384"]}
+ml-dsa = "0.1.2"
+ml-kem = "0.3.4"
+openssl = "0.10.82"
+rsa = "0.10.0"
+sha2 = "0.11.2"
+base64 = "0.23.1"
+p521 = "0.14.0"
+json = "0.12.4"
+pkcs12 = "0.2.0-rc.0"
+ecdsa = "0.17.0"
+elliptic-curve = "0.14.3"
+
+[dev-dependencies]
+asymmetric_keyblock = { path = ".", features = ["hacks"]}
+sec1 = "0.8.1"
+chrono = "0.4.45"
+sha1 = "0.11.0"
+pem = "4.0.0"
+aes-gcm = "0.11.1"
+
+
+[patch.crates-io]
+hybrid-array = { path = "../hybrid-array-mod" }
