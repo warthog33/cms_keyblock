@@ -1,0 +1,21 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+crl_extensions  = crl_ext
+default_crl_days = 365
+database        = index.txt
+private_key = root_ca.ML-DSA-87.key
+certificate = root_ca.ML-DSA-87.crt
+new_certs_dir = .
+default_md = Sha256
+policy = policy
+rand_serial = yes
+
+[ crl_ext ]
+# Extensions for CRLs (man x509v3_config)
+authorityKeyIdentifier = keyid:always
+
+[ policy ]
+
+

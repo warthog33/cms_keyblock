@@ -1,0 +1,4 @@
+[ CA_default ]
+crl_extensions	= crl_ext
+default_crl_days = 365
+database	= index.txt
