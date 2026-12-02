@@ -18,10 +18,13 @@ der = { version = "0.8.3", features=["derive"] }
 des = "0.9.0"
 hex-literal = { version = "1.1.0", optional = true }
 keyblock = { path = "../keyblock", features=["hacks"]}
-kdfs = { path = "../kdf_kem_ies/kdfs" }
-kems = { path = "../kdf_kem_ies/kems" }
-hpke = { path = "../kdf_kem_ies/hpke" }
-composite_signatures = { path = "../composite_signatures", features=["rustcrypto-p384"]}
+kdfs = { git = "https://github.com/warthog33/kdfs.git", features=["rustcrypto-hmac"] }
+#kems = { path = "../kdf_kem_ies/kems" }
+kems = { git = "https://github.com/warthog33/kems.git" }
+#hpke = { path = "../kdf_kem_ies/hpke" }
+hpke = { git = "https://github.com/warthog33/hpke.git" }
+#composite_signatures = { path = "../composite_signatures", features=["rustcrypto-p384"]}
+composite_signatures = { git = "https://github.com/warthog33/composite_signatures", features=["rustcrypto-p384"]}
 ml-dsa = "0.1.2"
 ml-kem = "0.3.4"
 openssl = "0.10.82"
@@ -44,4 +47,5 @@ aes-gcm = "0.11.1"
 
 
 [patch.crates-io]
-hybrid-array = { path = "../hybrid-array-mod" }
+#hybrid-array = { path = "../hybrid-array-mod" }
+hybrid-array = { git = "https://github.com/warthog33/hybrid-array-mod"}
